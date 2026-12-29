@@ -14,15 +14,17 @@ button{background:#123;color:#fff;border:2px solid #ffd166;border-radius:14px;fo
 button:active{background:#ffd166;color:#000}
 #prog{color:#aaa;font-size:20px;min-width:110px;text-align:center}
 </style></head><body>
-<div id="top"><span id="shot">Shot 1</span><span>Bayou Battery</span><span id="count">1 / 9</span></div>
+<div id="top"><span id="shot">Shot 1</span><span>Bayou Battery</span><span id="count">1 / 11</span></div>
 <div id="stage"><div id="line"></div></div>
 <div id="cue"></div>
 <div id="bar"><button id="prev">&#8592; Back</button><span id="prog"></span><button id="next">Next &#8594;</button></div>
 <script>
 var lines=[
-{shot:"Shot 1 · Driver intro",text:"I'm Nick. I live in Lafayette, and this is my Model Y. It's a 2022, about eighteen thousand miles on it.",cue:"Then T-Bolt introduces himself (voiceover)"},
+{shot:"Shot 1 · Driver intro",text:"I'm Nick. I live in Lafayette, and this is my Model Y. It's a 2022, about eighteen thousand miles on it.",cue:""},
+{shot:"Shot 1 · T-Bolt (pause, do not read)",text:"T-BOLT: And I'm T-Bolt. I'm the AI. I keep the ledger, I check the math, and I ask Nick questions he was hoping nobody would ask.",cue:"Pause about 9 seconds, look at camera, nod. Tap Next when ready."},
 {shot:"Shot 1 · Driver intro",text:"He does most of the work on these videos, I'll be honest about that. Writing, tracking the numbers, all of it. I'm more the interviewee. He asks, I answer.",cue:""},
-{shot:"Shot 1 · Driver intro",text:"I've been into Tesla since about 2018. Always thought there was something worth making about owning one down here, I just never had the time. Work, kids, bills. I'm trying to level up at work right now too, so spare time's not really a thing. AI's kind of the nudge that made this possible.",cue:"Then T-Bolt teases the warranty row (voiceover)"},
+{shot:"Shot 1 · Driver intro",text:"I've been into Tesla since about 2018. Always thought there was something worth making about owning one down here, I just never had the time. Work, kids, bills. I'm trying to level up at work right now too, so spare time's not really a thing. AI's kind of the nudge that made this possible.",cue:""},
+{shot:"Shot 1 · T-Bolt (pause, do not read)",text:"T-BOLT: So we track what the car actually costs him. Charging, insurance, all of it. Starting with the row he's been avoiding.",cue:"Pause about 8 seconds. Then Shot 1 is done."},
 {shot:"Shot 2 · Exterior (optional)",text:"It's a 2022, Long Range. Bought it new. I don't drive it near as much as I thought I would.",cue:"Optional line, silent B-roll otherwise"},
 {shot:"Shot 3 · Plug in",text:"Pretty much all my charging happens right here in the driveway.",cue:""},
 {shot:"Shot 4 · Charge screen",text:"I had the wrong rate typed into the Tesla app, by the way. T-Bolt caught that.",cue:""},
@@ -33,6 +35,7 @@ var lines=[
 var i=0;
 function show(){
  document.getElementById('line').textContent=lines[i].text;
+ document.getElementById('line').style.color=lines[i].text.indexOf('T-BOLT:')===0?'#ffd166':'#fff';
  document.getElementById('shot').textContent=lines[i].shot;
  document.getElementById('count').textContent=(i+1)+' / '+lines.length;
  document.getElementById('cue').textContent=lines[i].cue;
